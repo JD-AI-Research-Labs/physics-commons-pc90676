@@ -1,0 +1,4 @@
+Threefold binding at R=8 at most 8589934592/4562298027
+Certified rational intervals 795 {'ground': 14, 'gap': 8, 'pair': 773}
+Maximum bisection depth 12
+One electron, p >= 3, certified squares 399 minimum side 1/128

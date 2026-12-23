@@ -1,0 +1,5 @@
+Analytic trials, kinetic conversions and ion-sphere rounding verified.
+mu = 153/200   worst ray cost <= 379367/500000
+mu = 149/200   worst ray cost <= 367527/500000
+mu = 333/500   worst ray cost <= 132959/200000
+mu = 607/1000   worst ray cost <= 302793/500000

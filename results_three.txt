@@ -1,0 +1,6 @@
+Depth and number of certified cubes
+6 23052
+7 379586
+8 309144
+9 2392
+10 981
