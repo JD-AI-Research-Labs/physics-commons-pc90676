@@ -8,13 +8,13 @@ STEPS = 1 << 16
 TARGET = Q(199, 100)
 
 
-def angular(parity, a, b):
+def angular(parity, a, b, retained):
     # Test that the angular energy plus a/SCALE is nonnegative
     # for sigma^2 <= b/SCALE. Integer pivots in the Legendre basis.
     prev, cur = 1, 1
-    for j in range(parity, parity + 9, 2):
+    for j in range(parity, parity + 2*retained + 1, 2):
         diag = a + SCALE*j*(j + 1)
-        if j >= parity + 8:
+        if j >= parity + 2*retained:
             num, den = diag - b, 1
         else:
             den = (2*j - 1)*(2*j + 1)*(2*j + 3)
@@ -33,7 +33,7 @@ def angular(parity, a, b):
     return True
 
 
-def works(R, j, parity):
+def works(R, j, parity, retained):
     # gamma = j/STEPS, sigma = R/(1 + gamma) = u/v
     m = STEPS
     u, v = R.numerator*m, R.denominator*(m + j)
@@ -48,19 +48,19 @@ def works(R, j, parity):
     r1 = base - (2*SCALE*j*(u*(m + k) + m*v) + den - 1) // den
     den = m*m*v
     r2 = base - (SCALE*j*(2*u*k + (m + j)*v) + den - 1) // den
-    return angular(parity, min(r1, r2), base + 1)
+    return angular(parity, min(r1, r2), base + 1, retained)
 
 
 @lru_cache(maxsize=None)
-def sigma_sq(R, parity):
+def sigma_sq(R, parity, retained=4):
     lo, hi = 0, STEPS + 1
     while lo + 1 < hi:
         mid = (lo + hi) // 2
-        if works(R, mid, parity):
+        if works(R, mid, parity, retained):
             lo = mid
         else:
             hi = mid
-    if not works(R, lo, parity):
+    if not works(R, lo, parity, retained):
         return None
     return (R*STEPS / (STEPS + lo))**2
 

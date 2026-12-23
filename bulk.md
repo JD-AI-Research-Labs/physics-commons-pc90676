@@ -2,9 +2,9 @@
 
 In the Hartree normalization of [PC-90676](https://github.com/OpenRSI-Foundation/physics-commons/issues/5287), for $n$ electrons with spin degeneracy two and $p$ protons, we show
 $$
-                     H_{n,p}\ge -0.765(n+p).                       \tag{B1}
+                     H_{n,p}\ge -0.752(n+p).                       \tag{B1}
 $$
-This uses only analytic estimates from the literature, with explicit trials and exact arithmetic below. A stronger row gives $-0.666(n+p)$ using Theorem 2 of the [Read and Schulz preprint, v2](https://arxiv.org/pdf/2609.10478v2) and the analytic indirect-energy trial below. We also obtain $-0.745(n+p)$ using the numerical constants quoted by the proposal, subject to those inputs as explained in §1. Our strongest bound, $-0.607(n+p)$, uses two preprints, Read and Schulz and Pálsson, as detailed in the fourth row. The proof applies to clamped nuclei. Integration in the proton positions and positivity of their kinetic energy give the stated operator bounds. Together with the small-system estimates in this contribution, the four rows in table order give $B=0.918$, $B=0.894$, $B=0.7992$ and $B=0.7284$ in $H_{n,p}\ge-B(n+p-1)$ for nonempty systems. Indeed $(n+p)/(n+p-1)\le6/5$ for $n+p\ge6$. These estimates improve the uniform coefficient $1.19$ and the coefficient $1.055$ without subtracting one in [Qian, #5642](https://github.com/OpenRSI-Foundation/physics-commons/issues/5642). They remain above the target hydrogen threshold.
+This uses only analytic estimates from the literature, with explicit trials and exact arithmetic below. A stronger row gives $-0.659(n+p)$ using Theorem 2 of the [Read and Schulz preprint, v2](https://arxiv.org/pdf/2609.10478v2) and the analytic indirect-energy trial below. We also obtain $-0.731(n+p)$ using the numerical constants quoted by the proposal, subject to those inputs as explained in §1. Our strongest bound, $-0.598(n+p)$, uses two preprints, Read and Schulz and Pálsson, as detailed in the fourth row. The proof applies to clamped nuclei. Integration in the proton positions and positivity of their kinetic energy give the stated operator bounds. Together with the small-system estimates in this contribution, the four rows in table order give $B=329/375$, $B=5117/6000$, $B=4613/6000$ and $B=2093/3000$ in $H_{n,p}\ge-B(n+p-1)$ for nonempty systems. Indeed $(n+p)/(n+p-1)\le7/6$ for $n+p\ge7$. For $n+p=6$ the [six-particle bound](six.md) gives $B=279/400<2093/3000$. For $3\le n+p\le5$ use [the strict estimates](proof.md). The hydrogen atom has binding at most $1/2$ (equality for a clamped proton) and the remaining systems of one or two particles have nonnegative energy. These estimates improve the uniform coefficient $1.19$ and the coefficient $1.055$ without subtracting one in [Qian, #5642](https://github.com/OpenRSI-Foundation/physics-commons/issues/5642). They remain above the target hydrogen threshold.
 
 We use [Qian's screened-potential comparison](https://github.com/QingyunQian/OpenProblemHunter/blob/f27745b9685411ca155b8b6db626ff94cd62a3b2/problems/PC-090676-result/proof.md) with a different screening profile. A portion of the kinetic energy now removes most of the singular attraction on each ray starting at a nucleus. The correction field ends before the ray leaves its Voronoi cell. Its length can be chosen independently on every ray, since only its radial derivative enters the divergence. The extra cost of a short cutoff is offset by the exact missing tail of the electrostatic field energy.
 
@@ -63,9 +63,9 @@ $$
 $$
 This checks admissibility directly even though the trial measure has unbounded support. Thus $I(\sigma,\delta_0)\le4\pi\int_0^\infty\chi(r)r^{-2}\,dr=4\pi(1/2-2a/5)$. Inserting these quantities into $\tfrac32(2I D(\sigma)^2)^{1/3}$ gives $C=1.633$ or better. The rational checks use $3.14159<\pi<355/113$.
 
-**Second row only.** For comparison we include the constants used in the proposal and in #5642. These take as inputs $R\le1.456$ from Frank et al., Theorem 1, giving $K_0=2.235$, and $C=1.58$ from Lewin et al., (7). The latter in particular is reported from numerical optimization. We do not certify the numerical evaluations in those papers. The $0.745$ estimate is an implication of (B2) with these constants. Neither is needed for (B1) or the third row.
+**Second row only.** For comparison we include the constants used in the proposal and in #5642. These take as inputs $R\le1.456$ from Frank et al., Theorem 1, giving $K_0=2.235$, and $C=1.58$ from Lewin et al., (7). The latter in particular is reported from numerical optimization. We do not certify the numerical evaluations in those papers. The $0.731$ estimate is an implication of (B2) with these constants. The other three rows do not use these numerical inputs.
 
-**Third row.** The [maintainer's comment on #5287](https://github.com/OpenRSI-Foundation/physics-commons/issues/5287#issuecomment-7987999666) points to [Read and Schulz, Theorem 2](https://arxiv.org/pdf/2609.10478v2#page=3), which gives $R\le 2/\sqrt3$ in every dimension. The same duality and spin factors give $K_0=2.608$ rounded down. The script checks this after cubing with $R^2=4/3$. This line uses the theorem of that preprint as an input and the above explicit $C=1.633$ trial. The maintainer's own floating-point benchmark of about $1.80|E_a|$ per particle is useful context. Our $0.666$ is below $1.34|E_a|$ per particle. We use no numerical value from the benchmark.
+**Third row.** The [maintainer's comment on #5287](https://github.com/OpenRSI-Foundation/physics-commons/issues/5287#issuecomment-7987999666) points to [Read and Schulz, Theorem 2](https://arxiv.org/pdf/2609.10478v2#page=3), which gives $R\le 2/\sqrt3$ in every dimension. The same duality and spin factors give $K_0=2.608$ rounded down. The script checks this after cubing with $R^2=4/3$. This line uses the theorem of that preprint as an input and the above explicit $C=1.633$ trial. The maintainer's own floating-point benchmark of about $1.80|E_a|$ per particle is useful context. Our $0.659$ is below $1.32|E_a|$ per particle. We use no numerical value from the benchmark.
 
 **Fourth row.** Use the same kinetic coefficient as in row three. Apply [Pálsson, Theorem 1, Eq. (2) with the improvement parameter set to zero](https://arxiv.org/pdf/2612.12980v1#page=2) to the electron state at fixed nuclei. In the notation of (B2) the indirect-energy coefficient can then be taken as
 $$
@@ -125,9 +125,9 @@ $$
  L(A,B)=\sup_{z\ge0}(Az^3+Bz^4-Kz^5),\qquad
  A_b(u)=r(v(r)-\mu-\delta W_b(r)).
 $$
-Indeed $4\pi r^2 dr=8\pi u^5 du$. We may extend this nonnegative integral to infinity. In particular if a choice of $b\le\sqrt S$ gives
+Indeed $4\pi r^2 dr=8\pi u^5 du$. In particular if a choice of $b\le\sqrt S$ gives
 $$
- \frac{2m^2}{3h^2}+8\pi\int_0^\infty L(A_b(u),Cu)\,du
+ \frac{2m^2}{3h^2}+8\pi\int_0^{\sqrt S} L(A_b(u),Cu)\,du
                  -\Gamma(\sqrt S)\le\mu                            \tag{B5}
 $$
 on every ray, we obtain $H_{n,p}\ge-\mu(n+p)$.
@@ -138,27 +138,38 @@ The rows below are checked by [check_bulk.py](check_bulk.py), with output [resul
 
 | $\mu$ | $K_0$ | $C$ | $\delta$ | $m$ | $h$ | $P$ | $c$ |
 |---|---|---|---|---|---|---|---|
-| 0.765 | 2.231 | 1.633 | 0.123 | 0.583 | 0.745 | 7.46 | 2.77 |
-| 0.745 | 2.235 | 1.58 | 0.127 | 0.577 | 0.748 | 7.23 | 2.67 |
-| 0.666 | 2.608 | 1.633 | 0.137 | 0.597 | 0.812 | 6.63 | 2.48 |
-| 0.607 | 2.608 | 1.451 | 0.151 | 0.585 | 0.843 | 5.81 | 1.73 |
+| 0.752 | 2.231 | 1.633 | 0.141 | 0.617 | 0.781 | 6.507 | 2.339 |
+| 0.731 | 2.235 | 1.58 | 0.144 | 0.611 | 0.785 | 6.374 | 2.263 |
+| 0.659 | 2.608 | 1.633 | 0.146 | 0.615 | 0.835 | 6.232 | 2.35 |
+| 0.598 | 2.608 | 1.451 | 0.158 | 0.593 | 0.846 | 5.778 | 2.07 |
 
-Use cutoffs $b=0$ and $j/32$ for $12\le j\le44$. Partition $\sqrt S$ at the nonzero cutoffs. On each interval, including the unbounded last one, use the best certified cost among all cutoffs up to its left endpoint. Subtract the decreasing $\Gamma$ evaluated at its right endpoint. For $q\ge h$ this is $(1-m)^2/(2q^2)$. For $q<h$ add to $\Gamma(h)$ the quantity
+Use cutoffs $b=0$ and $j/256$ for $96\le j\le384$. Partition $\sqrt S$ at the nonzero cutoffs. On each interval, including the unbounded last one, use the best certified cost among all cutoffs up to its left endpoint. Bound the nonnegative integral in (B5) by integrating to the right endpoint and subtract the decreasing $\Gamma$ evaluated there. For $q\ge h$ this is $(1-m)^2/(2q^2)$. For $q<h$ add to $\Gamma(h)$ the quantity
 $$
  \frac1{2q^2}-\frac1{2h^2}-\frac{m(h^2-q^2)}{h^4}
                       +\frac{m^2(h^6-q^6)}{6h^8}.
 $$
 
-The integrand is zero for $u\ge2$ by $v(r)\le1/r$, $b<2$ and $\mu-1/4>C^2/(4K)$. Partition $[0,2]$ in $u$ with step $1/2048$, including every cutoff. For a cell with squared endpoints $l,R$, use the upper endpoint for $Cu$ and the lower endpoint for $r(v(r)-\mu)=1-mx(2-x)-\mu r$ with $x=\min(1,r/h^2)$. To the latter upper bound add, on active cells $R\le b^2$ with $b>0$,
+The integrand is zero for $u\ge2$ by $v(r)\le1/r$, $b<2$ and $\mu-1/4>C^2/(4K)$. Partition $[0,2]$ in $u$ with step $e=1/512$, including every cutoff. On each cell $A_b$ has continuous first derivative after taking one-sided values at the endpoints. Its second derivative in $u$ on each smooth piece is bounded below by $-D$ with
 $$
- \delta\left[-F_b(R)+\frac{R}{2}
-    \left(\frac{P(b^{-2}+c)}{(1+cl)^2}+F_b(l)^2\right)\right].
+ D=\frac{4m}{h^2}+2\mu+
+ \delta P\left((8/3)^2+c\right)
+           \left(\frac83+\frac{5P}{2c}\right).                    \tag{B6}
 $$
-This bounds $-\delta r W_b(r)$ by monotonicity of $F_b$ and $|F_b'|$ inside the cutoff. Values at a derivative jump are immaterial.
+Use the appropriate one-sided values at the cutoff. Indeed $r(v(r)-\mu)=1-mx(2-x)-\mu r$ with $x=\min(1,r/h^2)$ gives the first two terms by differentiation, with a continuous first derivative at $u=h$. For $0<u<b$ let $F=F_b$, $H=F^2-F'$ and $Q=P(b^{-2}+c)$, primes denoting $r$ derivatives. Then $F'=-Q/(1+cr)^2$, $H,H''\ge0$, and
+$$
+ \frac{d^2}{du^2}(-r W_b(r))
+  =-2F'-4rF''+H+5rH'+2r^2 H''
+  \ge -9rF''+10rFF'.
+$$
+Here $rF''\le8Q/27$, $r|F'|\le Q/(4c)$ and $0\le F\le P$. As $b\ge3/8$ for positive cutoffs, this proves (B6).
 
-The code rounds each of these upper bounds up on the $10^{-9}$ grid. Since $L$ is increasing in both arguments these substitutions are safe. If $4KA+B^2\le0$, then $L=0$. Otherwise
+Adding $D u^2/2$ makes $A_b$ convex on each cell. Thus $A_b$ lies below its linear interpolant plus $De^2/8$. The function $L$ is increasing in both arguments and jointly convex, being a supremum of linear functions with nonnegative slopes. Consequently the integral on each cell is at most the trapezoidal sum of endpoint pressures evaluated with $De^2/8$ added to the first argument. The second argument $Cu$ already interpolates linearly.
+
+The code uses the $10^{-9}$ grid, rounding the shifted first argument without the kinetic term upwards, then rounding the kinetic term $-\delta rW_b(r)$ and the second argument upwards separately. If $4KA+B^2\le0$, then $L=0$. Otherwise
 $$
  z_*=\frac{4B+\sqrt{16B^2+60KA}}{10K},\qquad
  L=z_*^4(2Kz_*-B)/3 .
 $$
-Here $z_*>B/(2K)$, so the final expression is increasing for larger $z$. With scaled $A,B,K$, round the radical up using integer square root plus one and then the resulting cost up to the same grid. The script integrates these cell bounds and uses $355/113$ for the final upper bound on $\pi$. Its successful comparisons prove (B5) on the full half-line.
+Here $z_*>B/(2K)$, so the final expression is increasing for larger $z$. With scaled $A,B,K$, round the radical up using integer square root plus one and then the resulting cost up to the same grid.
+
+For efficiency start with trapezoids for $b=0$. Each positive cutoff replaces those on $[0,b]$ by trapezoids with the kinetic term, including its value from the left at $b$. The script stores the difference of these two rounded sums so the original terms cancel exactly. This adjustment is independent of the upper integration limit once the latter is at least $b$. The code takes the minimum adjustment among admissible choices and uses $355/113$ for the final upper bound on $\pi$. Its successful comparisons prove (B5) on the full half-line.

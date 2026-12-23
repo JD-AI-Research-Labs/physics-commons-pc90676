@@ -1,0 +1,7 @@
+n = 4 p = 2 pair target 16/5 intervals {'ground': 21, 'gap': 8, 'pair': 38, 'both': 0}
+n = 3 p = 3 pair target 31/20 intervals {'ground': 3, 'gap': 5, 'pair': 55, 'both': 465}
+Binding bounds for (4,2), (3,3), (2,4) 16/5 279/80 776/225
+Depth and number of certified cubes
+6 74595
+7 35789
+8 1446

@@ -39,7 +39,7 @@ def up(x):
     return -(-x.numerator // x.denominator)
 
 
-GRID = 2048
+GRID = 512
 UNIT = 10**9
 
 
@@ -55,35 +55,36 @@ def pressure(a,b,k):
 def verify(mu,k0,c0,delta,m,h,P,c):
     k = (1-delta)*k0
     require(0 < delta < 1 and 0 < m < 1 and 0 < h < 2)
-    require(P > 0 and c >= 0 and k > 0 and c0 > 0)
+    require(P > 0 and c > 0 and k > 0 and c0 > 0)
     require(mu - Q(1,4) > c0*c0/(4*k))
     require((k*UNIT).denominator == 1)
     scaled_k = int(k*UNIT)
     cells = []
-    for i in range(2*GRID):
+    # Uniform lower bound -curvature for A'' on either side of a cutoff.
+    curvature = (4*m/h**2 + 2*mu
+                 + delta*P*(Q(8,3)**2 + c)*(Q(8,3) + 5*P/(2*c)))
+    for i in range(2*GRID+1):
         u = Q(i, GRID)
-        v = Q(i+1, GRID)
-        l, r = u*u, v*v
-        x = min(Q(1),l/h**2)
-        a = up(UNIT*(1-m*x*(2-x)-mu*l))
-        b = up(UNIT*c0*v)
-        cells.append((l,r,a,b,pressure(a,b,scaled_k)))
+        r = u*u
+        x = min(Q(1),r/h**2)
+        a = up(UNIT*(1-m*x*(2-x)-mu*r + curvature/(8*GRID**2)))
+        b = up(UNIT*c0*u)
+        cells.append((r,a,b,pressure(a,b,scaled_k)))
 
     fixed = 2*m*m/(3*h*h)
 
-    def cost(j):
-        # Vector field cut off at radius (j/32)^2, zero field if j=0.
-        end = j*GRID//32
-        total = sum(row[4] for row in cells[end:])
-        radius = Q(j,32)**2
-        for i in range(end):
-            l,r,a,b,_ = cells[i]
-            fl = P*(1-l/radius)/(1+c*l)
-            fr = P*(1-r/radius)/(1+c*r)
-            derivative = P*(1/radius+c)/(1+c*l)**2
-            extra = delta*(-fr+r*(derivative+fl**2)/2)
-            total += pressure(a + up(UNIT*extra),b,scaled_k)
-        return fixed + 8*PI_HI*total/(GRID*UNIT)
+    def adjustment(j):
+        # Replace the baseline trapezoids on [0,j/GRID] by the active ones.
+        radius = cells[j][0]
+        total = 0
+        for i in range(j+1):
+            r,a,b,base = cells[i]
+            f = P*(1-r/radius)/(1+c*r)
+            derivative = P*(1/radius+c)/(1+c*r)**2
+            extra = delta*(-f+r*(derivative+f**2)/2)
+            weight = 1 if i in (0,j) else 2
+            total += weight*(pressure(a + up(UNIT*extra),b,scaled_k)-base)
+        return total
 
     def saving(q):
         if q >= h:
@@ -91,23 +92,30 @@ def verify(mu,k0,c0,delta,m,h,P,c):
         return ((1-m)**2/(2*h*h) + 1/(2*q*q)-1/(2*h*h)
                 - m*(h*h-q*q)/h**4 + m*m*(h**6-q**6)/(6*h**8))
 
-    # Bin intervals end at j/32. All preceding choices remain admissible.
-    require(GRID % 32 == 0)
-    best = cost(0)
-    worst = best - saving(Q(12,32))
-    for j in range(12,45):
-        best = min(best,cost(j))
-        worst = max(worst,best-(saving(Q(j+1,32)) if j < 44 else 0))
-    print("mu =",mu,"  worst ray cost <=", Q(up(worst*10**6),10**6))
+    def cost(j,adjust):
+        base = cells[0][3]+cells[j][3]+2*sum(row[3] for row in cells[1:j])
+        return fixed + 4*PI_HI*(base+adjust)/(GRID*UNIT)
+
+    # Cutoffs start at 3/8 and end at 3/2, in steps of 1/256.
+    require(GRID == 512)
+    best = 0
+    worst = cost(192,best)-saving(Q(3,8))
+    for j in range(192,769,2):
+        best = min(best,adjustment(j))
+        if j < 768:
+            worst = max(worst,cost(j+2,best)-saving(Q(j+2,GRID)))
+        else:
+            worst = max(worst,cost(2*GRID,best))
+    print("mu =",mu,"  worst ray cost <=", Q(up(worst*10**6),10**6), flush=True)
     require(worst < mu)
 
 
 if __name__ == "__main__":
     constants()
     for row in [
-        ("0.765","2.231","1.633","0.123","0.583","0.745","7.46","2.77"),
-        ("0.745","2.235","1.58","0.127","0.577","0.748","7.23","2.67"),
-        ("0.666","2.608","1.633","0.137","0.597","0.812","6.63","2.48"),
-        ("0.607","2.608","1.451","0.151","0.585","0.843","5.81","1.73"),
+        ("0.752","2.231","1.633","0.141","0.617","0.781","6.507","2.339"),
+        ("0.731","2.235","1.58","0.144","0.611","0.785","6.374","2.263"),
+        ("0.659","2.608","1.633","0.146","0.615","0.835","6.232","2.35"),
+        ("0.598","2.608","1.451","0.158","0.593","0.846","5.778","2.07"),
     ]:
         verify(*map(Q,row))

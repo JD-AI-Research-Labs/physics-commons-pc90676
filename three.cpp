@@ -18,6 +18,13 @@ constexpr Z P = 1LL << 20;
 constexpr int seq[3] = {1, 2, 0};
 Z cnt[15] = {};
 
+// Nuclear tangent multiplier dn/dd, split constant cn/cd, and target in thousandths.
+#ifdef SIX
+constexpr Z dn = 3, dd = 8, cn = 249, cd = 848, maxDual = 385, target = 970;
+#else
+constexpr Z dn = 1, dd = 4, cn = 83, cd = 212, maxDual = 257, target = 990;
+#endif
+
 // ceil(x / y), using truncation towards zero for negative x
 Z ceildiv(W x, W y) {
     if (y <= 0)
@@ -89,7 +96,7 @@ Test chooseTest(I v, int L, Real A) {
     Real r, d;
     for (int i = 0; i < 3; i++)
         r[i] = radius(v[i] + .5 * L);
-    constexpr double a = 2.12, c = .83 / a;
+    constexpr double a = 2.12, c = (dn == 1 ? .83 : .75 * .83) / a, slope = double(dn) / dd;
     double rho = (r[0] * r[0] + r[1] * r[1]) / 3, p = 0, b = 0;
     Real price;
     // Seek tangency to the distance terms at a representative set of angles.
@@ -99,12 +106,12 @@ Test chooseTest(I v, int L, Real A) {
         for (int i = 0; i < 3; i++) {
             int j = seq[i];
             price[i] = A[i] / (2 * r[i] * r[j]) + (i == 0 ? b : 0);
-            d[i] = clamp(cbrt(.25 / max(1e-32, price[i])), abs(r[i] - r[j]), r[i] + r[j]);
+            d[i] = clamp(cbrt(slope / max(1e-32, price[i])), abs(r[i] - r[j]), r[i] + r[j]);
         }
         if (d[0] > min(d[1], d[2])) {
             double l = abs(r[0] - r[1]), h = min({d[0], r[1] + r[2], r[0] + r[2]});
             for (int m = 0; m < 18; m++) {
-                double t = (l + h) / 2, g = .25 / (t * t * t);
+                double t = (l + h) / 2, g = slope / (t * t * t);
                 double derivative = g - price[0];
                 for (int i = 1; i <= 2; i++)
                     if (d[i] < t)
@@ -127,7 +134,7 @@ Test chooseTest(I v, int L, Real A) {
             d[i] = max(d[i], d[0]);
         t.delta[i] = near(i) && near(seq[i]) ? Z(min(8., 1 / d[i]) * P) : 0;
         double rate = t.delta[i] / double(P);
-        J[i] = .25 * rate * rate * rate;
+        J[i] = slope * rate * rate * rate;
     }
     if (near(0) && near(1) && near(2)) {
         // Try dual multipliers from breakpoints of the affine bounds.
@@ -175,16 +182,16 @@ Bounds rational(Test t) {
         throw "p";
     for (int i = 0; i < 3; i++) {
         Z d = t.delta[i];
-        if (d < 0 || d > 8 * P || t.lambda[i] < 0 || t.lambda[i] > 257 * M)
+        if (d < 0 || d > 8 * P || t.lambda[i] < 0 || t.lambda[i] > maxDual * M)
             throw "test";
-        z.J[i] = ceildiv(W(M) * d * d * d, 4 * W(P) * P * P);
+        z.J[i] = ceildiv(dn * W(M) * d * d * d, dd * W(P) * P * P);
         z.J[i] += i ? t.lambda[i] : -t.lambda[1] - t.lambda[2];
     }
-    z.beta = ceildiv(W(83) * M * t.p * t.p * 25 * 25, W(212) * P * P * 2 * 53 * 53);
+    z.beta = ceildiv(W(cn) * M * t.p * t.p * 25 * 25, W(cd) * P * P * 2 * 53 * 53);
     z.J[0] = max(z.J[0], -z.beta - min(z.J[1], z.J[2]));
-    z.constant = ceildiv(W(83) * M * (P * P - 4 * P * t.p + 2 * t.p * t.p), W(212) * P * P);
+    z.constant = ceildiv(W(cn) * M * (P * P - 4 * P * t.p + 2 * t.p * t.p), W(cd) * P * P);
     for (auto d : t.delta)
-        z.constant -= M * 3 * d / (4 * P);
+        z.constant -= M * 3 * dn * d / (dd * P);
     return z;
 }
 
@@ -252,7 +259,7 @@ void check(I v, int L, int depth) {
             Z cost = evaluate(endpoint(v, L, k), H[k], t) + error;
             worst = max(worst, cost);
         }
-        if (1000 * W(worst) <= 990 * W(M)) {
+        if (1000 * W(worst) <= target * W(M)) {
             cnt[depth]++;
             return;
         }

@@ -19,16 +19,18 @@ It holds for arbitrary clamped proton positions and thus also for moving protons
 
 [The three-proton proof](three.md) assigns part of the electron repulsion to each electron and uses a vector field with polynomial coefficients in three compactified radii. Affine bounds eliminate the angles. The certificate covers all shapes and sizes of the proton triangle, including collinear configurations.
 
+[The six-particle extension](six.md) gives the weaker estimate $E_{n,p}\ge-279/80$ when $n+p=6$. It uses both the even and the odd orbital in a pair projection and another application of the same three-distance field. This extra finite step allows the factor $7/6$ in passing from the estimates proportional to $n+p$ to a bound proportional to $n+p-1$ for larger systems.
+
 ## General stability estimate
 
 Our [general estimate](bulk.md) retains the electrostatic field energy saved outside each Voronoi ray and completes a kinetic square separately along that ray. For every $n+p\ge 1$ we obtain the following bounds in Hartree. The rows differ in the kinetic and indirect-energy theorems used.
 
 | Inputs | $H_{n,p}\ge-\mu(n+p)$ | $H_{n,p}\ge-B(n+p-1)$ |
 |---|---:|---:|
-| Explicit analytic trials for [Frank et al.](https://arxiv.org/abs/1808.09017) and [Lewin et al.](https://arxiv.org/abs/2203.12473) | $\mu=0.765$ | $B=0.918$ |
-| Taking their numerical constants as given | $0.745$ | $0.894$ |
-| [Read and Schulz, Theorem 2, v2](https://arxiv.org/pdf/2609.10478v2) and our explicit indirect-energy trial | $0.666$ | $0.7992$ |
-| Read and Schulz with [Pálsson, Theorem 1, v1](https://arxiv.org/pdf/2612.12980v1) | $0.607$ | $0.7284$ |
+| Explicit analytic trials for [Frank et al.](https://arxiv.org/abs/1808.09017) and [Lewin et al.](https://arxiv.org/abs/2203.12473) | $\mu=0.752$ | $B=329/375$ |
+| Taking their numerical constants as given | $0.731$ | $5117/6000$ |
+| [Read and Schulz, Theorem 2, v2](https://arxiv.org/pdf/2609.10478v2) and our explicit indirect-energy trial | $0.659$ | $4613/6000$ |
+| Read and Schulz with [Pálsson, Theorem 1, v1](https://arxiv.org/pdf/2612.12980v1) | $0.598$ | $2093/3000$ |
 
 The first line already improves Qian's coefficients $1.055$ and $1.19$. The [maintainer's note](https://github.com/OpenRSI-Foundation/physics-commons/issues/5287#issuecomment-7987999666) suggested the newer kinetic input. The strongest line relies on both recent preprints. It remains above the target for milestone 2.
 
@@ -47,5 +49,14 @@ python3 -I -B coefficients.py | "$work/three" | diff -u results_three.txt -
 ~~~
 
 The comparisons print nothing on a match. [check_bulk.py](check_bulk.py) verifies all four rows in the general estimate and the analytic input bounds as recorded in [results_bulk.txt](results_bulk.txt). [check.py](check.py) certifies 795 intervals and 399 squares as recorded in [results.txt](results.txt). [coefficients.py](coefficients.py) reads [field.txt](field.txt), constructs the exact polynomial controls and verifies derivative bounds. [three.cpp](three.cpp) receives the scaled controls, checks the entire domain and reports the accepted cubes by depth. The [reference run](results_three.txt) certified 715155 cubes. Floating-point suggestions of candidate tangents can affect subdivision counts on different systems. Every accepted cube is verified with integer inequalities. The proof uses the successful checks together with the analytical reductions.
+
+For the additional [six-particle checks](six.py), compile [three.cpp](three.cpp) again with the modified weights. In the same shell and working directory use
+
+~~~sh
+c++ -O3 -std=c++17 -DSIX three.cpp -o "$work/six"
+{ python3 -I -B six.py; python3 -I -B coefficients.py | "$work/six"; } | diff -u results_six.txt -
+~~~
+
+The [reference output](results_six.txt) records 67 and 528 intervals in the two-centre checks and 111830 additional cubes in the three-centre check.
 
 See the [work log](log.md) for the source comparison and review history and the [license](LICENSE.md) for reuse. Jacob Damböck directed and authorized the research workflow. OpenAI Codex (GPT-6) and collaborating Codex agents carried out the research, writing, software checks and internal audits.
